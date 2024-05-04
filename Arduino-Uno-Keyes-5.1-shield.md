@@ -1,2 +1,2 @@
-This Keyes shield has many connection points, which may be handy forexperimenting with TM16xx display modules.
+This Keyes shield has many connection points, which may be handy for experimenting with TM16xx display modules.
 ![Keyes5_1_annot](https://github.com/maxint-rd/TM16xx/assets/22682220/a1d85ceb-c661-43f7-9441-d72b500df369)
