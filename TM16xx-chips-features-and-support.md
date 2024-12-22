@@ -35,14 +35,13 @@ TM1652 | 8 x 5 - 7 x 6   | x| x| n/a          | DIN         | x|  |  |  |  | Sin
 TM1665 | 11 x 7 - 14 x 4 | x| x| 10 x 1       | DIO/CLK/STB |  |  | x|  |  | No datasheet found
 TM1667 | 10 x 7 - 13 x 4 | x| x| 10 x 2       | DIO/CLK/STB |  |  | x|  |  | 
 TM1668 | 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB | x| x|  |  |  |
-TM1680 | 32 x 8 - 24 x 16| x| x| n/a          | I2C:SDA/SCK |  |  |  |  | x| 24Px8Nx8M CC/CA, A0 must be wired low for 7-bit I2C address 0x73, see issue #2
+TM1680 | 32 x 8 - 24 x 16| x| x| n/a          | I2C:SDA/SCK |  |  |  | x|  | 24Px8Nx8M CC/CA, A0 must be wired low for 7-bit I2C address 0x73, see issue #2
 TM1681 | 32 x 8 - 24 x 16| x| x| n/a          | 4-wire-ser  |  |  |  |  | x| like TM1680, but 4-wire serial interface: DATA/WR/RD/CS
-TA6932 | 8 x 16          | x| x| n/a          | DIN/CLK/STB |  |  |  |  |  | similar to TM1640, but 3-wire interface
-
+TA6932 | 8 x 16          | x| x| n/a          | DIN/CLK/STB |  |  | x|  |  | similar to TM1640, but 3-wire interface
 
 S1) Tested to work using base class
 S2) Tested to work using (derived) TM16xxIC class (slightly larger)
-S3) Untested/experimental support via TM16xxIC class
+S3) Untested, but has experimental support via TM16xxIC class
 S4) Not supported, under investigation
 S5) Not supported (yet)
 
