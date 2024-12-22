@@ -9,8 +9,8 @@ TM1620 | 8 x 6 - 10 x 4  | x|  | n/a          | DIN/CLK/STB | x|  |  |  |  |
 TM1620B| 6 x 7 - 9 x 4   | x| x| 6 x 1        | DIN/CLK/STB |  |  | x|  |  |
 TM1623 | 11 x 7 - 14 x 4 | x| x| 10 x 3     | DI/DO/CLK/STB |  |  |  |  | x|
 TM1624 | 11 x 7 - 14 x 4 | x| x| n/a          | DIN/CLK/STB |  | x|  |  |  |
-TM1626A| 10 x 7 - 13 x 4 | x| x| 10 x 1       | DIO/CLK/STB |  |  |  |  |  |
-TM1626B| 11 x 7 - 14 x 4 | x| x| 10 x 3       | DIO/CLK/STB |  |  |  |  |  |
+TM1626A| 10 x 7 - 13 x 4 | x| x| 10 x 1       | DIO/CLK/STB |  |  | x|  |  |
+TM1626B| 11 x 7 - 14 x 4 | x| x| 10 x 3       | DIO/CLK/STB |  |  | x|  |  |
 TM1628 | 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB | x| x|  |  |  |
 TM1628A| 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB |  |  | x|  |  | same as TM1628, but with internal pull-up/down resistors
 TM1629 | 16 x 8          | x| x| 8 x 4      | DI/DO/CLK/STB |  |  |  |  | x|
