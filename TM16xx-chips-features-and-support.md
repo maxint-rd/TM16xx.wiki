@@ -8,10 +8,10 @@ TM1618 | 5 x 7 - 8 x 4   | x| x| 5 x 1 multi  | DIO/CLK/STB | x| x|  |  |  | Ano
 TM1620 | 8 x 6 - 10 x 4  | x|  | n/a          | DIN/CLK/STB | x|  |  |  |  |
 TM1620B| 6 x 7 - 9 x 4   | x| x| 6 x 1        | DIN/CLK/STB |  |  | x|  |  |
 TM1623 | 11 x 7 - 14 x 4 | x| x| 10 x 3     | DI/DO/CLK/STB |  |  |  |  | x|
-TM1624 | 11 x 7 - 14 x 4 | x| x| n/a          | DIN/CLK/STB | x| x|  |  |  |
+TM1624 | 11 x 7 - 14 x 4 | x| x| n/a          | DIN/CLK/STB |  | x|  |  |  |
 TM1626A| 10 x 7 - 13 x 4 | x| x| 10 x 1       | DIO/CLK/STB |  |  |  |  |  |
 TM1626B| 11 x 7 - 14 x 4 | x| x| 10 x 3       | DIO/CLK/STB |  |  |  |  |  |
-TM1628 | 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB | x|  |  |  |  |
+TM1628 | 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB | x| x|  |  |  |
 TM1628A| 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB |  |  | x|  |  | same as TM1628, but with internal pull-up/down resistors
 TM1629 | 16 x 8          | x| x| 8 x 4      | DI/DO/CLK/STB |  |  |  |  | x|
 TM1629A| 16 x 8          | x| x| n/a          | DIO/CLK/STB |  |  | x|  |  |
@@ -19,11 +19,11 @@ TM1629B| 14 x 8          | x| x| 8 x 2        | DIO/CLK/STB |  |  | x|  |  |
 TM1629C| 15 x 8          | x| x| 8 x 1        | DIO/CLK/STB |  |  | x|  |  |
 TM1629D| 12 x 8          | x| x| 8 x 4        | DIO/CLK/STB |  |  | x|  |  |
 TM1630 | 7 x 5 - 8 x 4   | x|  | 7 x 1 multi  | DIO/CLK/STB | x|  |  |  |  |
-TM1636 | 8 x 4           |  | x| 8 x 2        | DIO/CLK     | x| x|  |  |  |
+TM1636 | 8 x 4           |  | x| 8 x 2        | DIO/CLK     |  |  | x|  |  |
 TM1637 | 8 x 6           |  | x| 8 x 2 single | DIO/CLK     | x| x|  |  |  |
-TM1638 | 10 x 8          | x| x| 8 x 3 multi  | DIO/CLK/STB | x|  |  |  |  | Anode/Inverted/QYF*
+TM1638 | 10 x 8          | x| x| 8 x 3 multi  | DIO/CLK/STB | x| x|  |  |  | Anode/Inverted/QYF*
 TM1639 | 8 x 8           | x| x| 4 x 2        | DIO/CLK/STB |  |  | x|  |  |
-TM1640 | 8 x 16          | x| x| n/a          | DIN/CLK     | x|  |  |  |  | Anode*
+TM1640 | 8 x 16          | x| x| n/a          | DIN/CLK     | x| x|  |  |  | Anode*
 TM1640B| 8 x 16          | x| x| n/a          | DIN/CLK     |  |  | x|  |  | No datasheet found?
 TM1642 | 10 x 7 - 13 x 4 | x| x| 10 x 2       | DIO/CLK/STB |  |  | x|  |  | 
 TM1643 | 8 x 16          | x| x| n/a          | DIN/CLK     |  |  | x|  |  | 
