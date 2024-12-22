@@ -39,13 +39,17 @@ TM1680 | 32 x 8 - 24 x 16| x| x| n/a          | I2C:SDA/SCK |  |  |  | x|  | 24P
 TM1681 | 32 x 8 - 24 x 16| x| x| n/a          | 4-wire-ser  |  |  |  |  | x| like TM1680, but 4-wire serial interface: DATA/WR/RD/CS
 TA6932 | 8 x 16          | x| x| n/a          | DIN/CLK/STB |  |  | x|  |  | similar to TM1640, but 3-wire interface
 
-S1) Tested to work using base class
-S2) Tested to work using (derived) TM16xxIC class (slightly larger)
-S3) Untested, but has experimental support via TM16xxIC class
-S4) Not supported, under investigation
-S5) Not supported (yet)
-
-- \* Alternative configurations TM1638QYF/TM1638Anode/InvertedTM1638, TM1618Anode and TM1640Anode are also supported.
+Display configuration:
 - CC - main configuration is Common Cathode, alternative configuration is not possible
 - CA - main configuration is Common Anode, alternative configuration is not possible
 - CC+CA - main configuration is Common Cathode, alternative Common Anode is possible (support level S2/S3) 
+
+Support levels:
+- S1 - Tested to work using base class
+- S2 - Tested to work using (derived) TM16xxIC class (slightly larger)
+- S3 - Untested, but has experimental support via TM16xxIC class
+- S4 - Not supported, under investigation
+- S5 - Not supported (yet)
+
+Notes:
+- \* Alternative configurations TM1638QYF/TM1638Anode/InvertedTM1638, TM1618Anode and TM1640Anode are also supported.
