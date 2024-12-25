@@ -26,7 +26,6 @@ Complete examples can be found [here](../examples/).
 All chip-specific classes are derived from the TM16xx base class. Depending on the interface they have one or more parameters to specify the connecting pins. For a full overview of all TM16xx chips and interfaces go to [TM16xx chips features](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-chips-features-and-support)
 
 Usage:
-
 ```C++
 #include <TM1638.h>
 #include <TM1637.h>
@@ -39,7 +38,6 @@ TM1637 module2(3, 4, 7, 4);   // dataPin: 3, clockPin: 4, no strobePin, 4 digits
 To initialize a module/chip `begin()` can be called in `setup()`. It typically calls calls setupDisplay() and clearDisplay() to as part of the initialization.
 
 Usage:
-
 ```C++
 setup() {
   module.begin();
@@ -54,7 +52,6 @@ Set the display (segments and LEDs) on or off and set the intensity/brightness (
 Use this function for instance to change the brightness after measuring the surrounding light with a light dependent resistor (LDR).
 
 Usage:
-
 ```C++
   module.setupDisplay(true, 3);  // on/off, intensity (range 0-7).
 ```
@@ -66,7 +63,6 @@ Sets flipped state of the display. When displaying numbers (or text) every digit
 Note that this only affects subsequent displaying of data, not what is currently being shown. If affects all functions that display text or numbers but not `setSegments()` and `setSegments16()`.
 
 Usage:
-
 ```C++
   module.setDisplayFlipped(true);  // flip all subsequent displaying of numbers/text 188 degrees.
 ```
@@ -74,8 +70,8 @@ Usage:
 
 #### **`clearDisplay()`** 
 Clear the display. All LEDs of the display will be switched of and no data is displayed.
-Usage:
 
+Usage:
 ```C++
   module.clearDisplay();  // clear all digits of the display.
 ```
@@ -86,7 +82,6 @@ Set up to 8 segments of display digit, one digit at a time.
  - byte position - The position of the digit on the display. Order is left to right. 0 is the leftmost digit.
 
 Usage:
-
 ```C++
   module.setSegments(123, 0);  // set the segments of digit 0 to 123, this is binary value 0111 1011 for segments ABDEFG, forming the letter 'e'
 ```
@@ -98,12 +93,12 @@ Some chips/modules can address more than 8 segments per position. Alpha-numeric 
  - byte position - The position of the digit on the display. Order is left to right. 0 is the leftmost digit.
 
 Usage:
-
 ```C++
   module.setSegments16(0xFFFF, 0);  // light up the all 16 segments of digit 0
 ```
 
-### Basic display functions. 
+---
+
 For the easy to use and familiar `print()` method and other more advanced display methods you can use the [TM16xxDisplay](https://github.com/maxint-rd/TM16xx#tm16xxdisplay-class) class.
 
 #### **`setDisplayDigit(byte digit, byte pos=0, bool dot=false, const byte numberFont[] = TM16XX_NUMBER_FONT)`**
@@ -133,6 +128,8 @@ Set the display to the string (defaults to built in font)
 
 Use the [TM16xxDisplay](https://github.com/maxint-rd/TM16xx#tm16xxdisplay-class) class for the easier to use familiar `print()` method.
 
+---
+
 #### **`uint32_t getButtons()`**
 Key-scanning - return the state of up to 32 keys.
 
@@ -142,7 +139,6 @@ The chip specific derived class method will return a 32-bit value representing t
 Returns 0 if no key is pressed.
 
 Usage:
-
 ```C++
   uint32_t dwButtons=module.getButtons();
   if(uButtons!=0)
