@@ -1,5 +1,3 @@
-## **TM16xx base class function reference**
-
 
 |Use|Function|
 |---------------|------------|
@@ -96,25 +94,24 @@ Usage:
 #### **`setSegments16(uint16_t segments, byte position)`** 
 Set up to 16 segments of a display digit, one digit at a time.
 Some chips/modules can address more than 8 segments per position. Alpha-numeric displays can use this for more accurate character representation. 
- - byte segments - Value representing the state of each segment. Order is bit 0 - 15 for segments A-G1,DP,G2-N.
+ - uint16_t segments - Value representing the state of each segment. Order is bit 0 - 15 for segments A-G1,DP,G2-N.
  - byte position - The position of the digit on the display. Order is left to right. 0 is the leftmost digit.
-
 
 Usage:
 
 ```C++
-  module.setSegments16(0xFF, 0);  // set the all segments of digit 0 on
+  module.setSegments16(0xFFFF, 0);  // light up the all 16 segments of digit 0
 ```
 
 ### Basic display functions. 
-For additional display features use the TM16xxDisplay class
+For the easy to use and familiar `print()` method and other more advanced display methods you can use the [TM16xxDisplay](https://github.com/maxint-rd/TM16xx#tm16xxdisplay-class) class.
 
 #### **`setDisplayDigit(byte digit, byte pos=0, bool dot=false, const byte numberFont[] = TM16XX_NUMBER_FONT)`**
 Set a single display at pos (starting at 0) to a digit (left to right). 
  - byte digit - the single digit number to be displayed
  - byte pos - the position of the display
  - bool dot - set decimal point/dot (DP) on or off
- - numberFont[] - numeric font used to display the numbers
+ - numberFont[] - font used to display the numbers. Defaults to hexadecimal font
 
 #### **`setDisplayToDecNumber(int nNumber, byte bDots=0)`**
 Set the display to a decimal number.
@@ -129,11 +126,31 @@ Set the segments of the display to specific values (left to right)
 
 #### **`setDisplayToString(const char* string, const word dots=0, const byte pos=0, const byte font[] = TM16XX_FONT_DEFAULT)`**
 Set the display to the string (defaults to built in font)
+ - const char* string - the text to be displayed  
+ - const word dots=0  - the state of the dots between each digit
+ - const byte pos=0 - the starting position of the text
+ - const byte font[] - the font to be used (defaults to 7-segment alphanumeric font)
+
+Use the [TM16xxDisplay](https://github.com/maxint-rd/TM16xx#tm16xxdisplay-class) class for the easier to use familiar `print()` method.
 
 #### **`uint32_t getButtons()`**
 Key-scanning - return the state of up to 32 keys.
-Note: not all TM16xx chips support key-scanning and sizes are different per chip. For a full overview of all TM16xx chips and the number of buttons that can be scanned, go to [TM16xx chips features](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-chips-features-and-support).
-Up to 32 key states are supported, but specific chips may support less keys or less combinations.
+
+Note: not all TM16xx chips support key-scanning and sizes are different per chip. Up to 32 key states are supported, but specific chips may support less keys or less combinations. For a full overview of all TM16xx chips and the number of buttons that can be scanned, go to [TM16xx chips features](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-chips-features-and-support).
+
 The chip specific derived class method will return a 32-bit value representing the state of each key.
-Returns 0 if no key is pressed
+Returns 0 if no key is pressed.
+
+Usage:
+
+```C++
+  uint32_t dwButtons=module.getButtons();
+  if(uButtons!=0)
+  {
+     // do something
+     Serial.println(dwButtons, HEX);
+  }
+```
+
+Please note that while you don't need to write any code for debouncing, the button state may be reset when you display something. For advanced detection of button clicks, double clicks and long presses you can use the [TM16xxButtons](https://github.com/maxint-rd/TM16xx#tm16xxbuttons-class) class.
 
