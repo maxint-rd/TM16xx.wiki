@@ -78,24 +78,66 @@ Usage:
 
 #### **`setSegments(byte segments, byte position)`** 
 Set up to 8 segments of display digit, one digit at a time.
- - byte segments - Value representing the state of each segment. Order is bit 0 - 7 for segments A-G,DP.
+ - byte segments - Value representing the state of each segment. Order is bit 0 - 7 for segments A-G,DP (see below).
  - byte position - The position of the digit on the display. Order is left to right. 0 is the leftmost digit.
 
 Usage:
 ```C++
-  module.setSegments(123, 0);  // set the segments of digit 0 to 123, this is binary value 0111 1011 for segments ABDEFG, forming the letter 'e'
+  module.setSegments(123, 0);  // Set the segments of digit 0 to 123, this is binary value
+                               // 0111 1011 for segments ABDEFG, forming the lower case letter 'e'
 ```
+
+```
+Segment labels       Segment bits
+ -- A --              -- 0 --
+|       |            |       |
+F       B            5       1
+ -- G --              -- 6 --
+E       C            4       2
+|       |            |       |
+ -- D --  .DP         -- 3 --  .7
+
+Common pinout 7-segments x 4 digits:
+    12 11 10  9  8  7
+     |  |  |  |  |  |
++------------------------+     12, 9, 8, 6: GRD1-GRD4
+|   --   --   --   --    |
+|  |  | |  | |  | |  |   |     1: SEG_E    5: SEG_G
+|   --   --   --   --    |     2: SEG_D    7: SEG_B
+|  |  | |  | |  | |  |   |     3: SEG_DP  10: SEG_F
+|   -- . -- . -- . -- .  |     4: SEG_C   11: SEG_A
++------------------------+
+     |  |  |  |  |  |
+     1  2  3  4  5  6
+
+```
+
 
 #### **`setSegments16(uint16_t segments, byte position)`** 
 Set up to 16 segments of a display digit, one digit at a time.
 Some chips/modules can address more than 8 segments per position. Alpha-numeric displays can use this for more accurate character representation. 
- - uint16_t segments - Value representing the state of each segment. Order is bit 0 - 15 for segments A-G1,DP,G2-N.
+ - uint16_t segments - Value representing the state of each segment. Order is bit 0 - 14 for segments A-G1,DP,G2-N.
  - byte position - The position of the digit on the display. Order is left to right. 0 is the leftmost digit.
 
 Usage:
 ```C++
   module.setSegments16(0xFFFF, 0);  // light up the all 16 segments of digit 0
 ```
+
+```
+14+1 segment labels and bit-assignment:
+   |---A---|          Bit Segment     Bit Segment
+   |\  |  /|          [0]       A    [ 8]      G2
+   F H J K B          [1]       B    [ 9]       H
+   |  \|/  |          [2]       C    [10]       J
+   |-G1-G2-|          [3]       D    [11]       K
+   |  /|\  |          [4]       E    [12]       L
+   E N M L C          [5]       F    [13]       M
+   |/  |  \|          [6]      G1    [14]       N
+   |---D---| DP       [7]      DP
+```
+_Note_: For compatibility bits 0-7 are in the same order as A-G on a 7-segment display.
+        Most characters in the TM16XX_FONT_15SEG font are based on their 7-seg counterparts to keep styling alike.
 
 ---
 
@@ -108,16 +150,36 @@ Set a single display at pos (starting at 0) to a digit (left to right).
  - bool dot - set decimal point/dot (DP) on or off
  - numberFont[] - font used to display the numbers. Defaults to hexadecimal font
 
+Usage:
+```C++
+  module.setDisplayDigit(7,1,true);  // show number 7 at position 1 with dot: 7.
+```
+
 #### **`setDisplayToDecNumber(int nNumber, byte bDots=0)`**
 Set the display to a decimal number.
  - int nNumber - the multi digit number to be displayed. Will be right aligned with preceding zeros
  - byte bDots - bitwise representation of the decimal point state between each digit
 
+Usage:
+```C++
+  module.setDisplayToDecNumber(1234, bit(2));  // show number 1234 with dot on position 2: 123.4
+```
+
 #### **`clearDisplayDigit(byte pos, bool dot=false)`**
 Clear a single display at pos (starting at 0, left to right)
 
+Usage:
+```C++
+  module.clearDisplayDigit(1, true);  // clear position 1 but leave the dot
+```
+
 #### **`setDisplay(const byte values[], byte size=8)`**
 Set the segments of the display to specific values (left to right)
+
+Usage:
+```C++
+  module.setDisplay({0xFF, 0xAA, 0xFF}, 3);  // set the segments of positions 0, 1 and 2
+```
 
 #### **`setDisplayToString(const char* string, const word dots=0, const byte pos=0, const byte font[] = TM16XX_FONT_DEFAULT)`**
 Set the display to the string (defaults to built in font)
