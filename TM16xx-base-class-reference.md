@@ -29,9 +29,11 @@ Usage:
 ```C++
 #include <TM1638.h>
 #include <TM1637.h>
+#include <TM1652.h>
 
 TM1638 module1(8, 9, 7, 8);   // dataPin: 8, clockPin: 9, strobePin: 7, 8 digits
-TM1637 module2(3, 4, 7, 4);   // dataPin: 3, clockPin: 4, no strobePin, 4 digits
+TM1637 module2(3, 4, 4);   // dataPin: 3, clockPin: 4, no strobePin, 4 digits
+TM1652 module2(9, 4);   // dataPin: 9, no clockPin, no strobePin, 4 digits
 ```
 
 #### **`begin(bool activateDisplay=true, byte intensity=7)`** 
