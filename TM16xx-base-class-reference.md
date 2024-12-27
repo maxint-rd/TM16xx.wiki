@@ -109,7 +109,6 @@ Common pinout 7-segments x 4 digits:
 +------------------------+
      |  |  |  |  |  |
      1  2  3  4  5  6
-
 ```
 
 
@@ -135,6 +134,24 @@ Usage:
    E N M L C          [5]       F    [13]       M
    |/  |  \|          [6]      G1    [14]       N
    |---D---| DP       [7]      DP
+
+Pinout dual-digit LED-display marked 5241AS on module QYF0231 (bottom side up):
+  | | | | | | | | |            Index Segment Pin             Index Segment Pin
+  | | | | | | | | |            [0]         A  12             [ 8]       G2   6 
+  1 2 3 4 5 6 7 8 9            [1]         B  10             [ 9]        H  17
++-|-|-|-|-|-|-|-|-|-+ <-marked [2]         C   9             [10]        J  15
+| o o x o o o o o o |    side  [3]         D   7             [11]        K  14
+|        .         .|          [4]         E   1             [12]        L   5
+| 5241AS (Com.Cat.) |          [5]         F  18             [13]        M   4
+| 5241BS (Com.An.)  |          [6]        G1  13             [14]        N   2
+|                   |          [7]        DP   8
+| o o v o o o o v o |
++-|-|-|-|-|-|-|-|-|-+       (x) Pin 3 is not connected
+  1 1 1 1 1 1 1 1 1         (v) Anode/Cathode digit 1 is on pin 16
+  8 7 6 5 4 3 2 1 0         (v) Anode/Cathode digit 2 is on pin 11
+  | | | | | | | | |   
+
+Note: LED-display KYX-5241AS has the same pinout, but NC pin 3 is missing.
 ```
 _Note_: For compatibility bits 0-7 are in the same order as A-G on a 7-segment display.
         Most characters in the TM16XX_FONT_15SEG font are based on their 7-seg counterparts to keep styling alike.
@@ -178,7 +195,7 @@ Set the segments of the display to specific values (left to right)
 
 Usage:
 ```C++
-  module.setDisplay({0xFF, 0xAA, 0xFF}, 3);  // set the segments of positions 0, 1 and 2
+  module1.setDisplay((const byte[]) {0xFF, 0x3F, 0xFF}, 3);  // set the segments of positions 0, 1 and 2 to 8.0.8.
 ```
 
 #### **`setDisplayToString(const char* string, const word dots=0, const byte pos=0, const byte font[] = TM16XX_FONT_DEFAULT)`**
@@ -187,6 +204,11 @@ Set the display to the string (defaults to built in font)
  - const word dots=0  - the state of the dots between each digit
  - const byte pos=0 - the starting position of the text
  - const byte font[] - the font to be used (defaults to 7-segment alphanumeric font)
+
+Usage:
+```C++
+  module.setDisplayToString("Tst", 0, 1);   // show "Tst" at position 1
+```
 
 Use the [TM16xxDisplay](https://github.com/maxint-rd/TM16xx#tm16xxdisplay-class) class for the easier to use familiar `print()` method.
 
