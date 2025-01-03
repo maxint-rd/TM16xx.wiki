@@ -3,7 +3,7 @@ The table below list all (known) TM16xx LED driver chips, their main features an
 Type   |Segments x digits|CC|CA| Buttons      | Interface   |S1|S2|S3|S4|S5| Notes
 ------ | --------------- |--|--| ------------ | ------------|--|--|--|--|--|-------------
 TM1616 | 7 x 4           | x|  | n/a          | DIN/CLK/STB | x| x|  |  |  | 
-TM1617 | 7 x 3 - 8 x 2   | x|  | 6 x 1        | DIN/CLK/STB?|  |  |  |  | x| No datasheet found
+TM1617 | 7 x 3 - 8 x 2   | x|  | 6 x 1        | DIO/CLK/STB |  |  | x|  | x| 7x3 mode not supported
 TM1618 | 7 x 5 - 8 x 4   | x| x| 5 x 1 multi  | DIO/CLK/STB | x| x|  |  |  | Anode*
 TM1620 | 8 x 6 - 10 x 4  | x|  | n/a          | DIN/CLK/STB | x|  |  |  |  |
 TM1620B| 7 x 6 - 9 x 4   | x| x| 6 x 1        | DIN/CLK/STB |  |  | x|  |  |
@@ -11,8 +11,9 @@ TM1623 | 11 x 7 - 14 x 4 | x| x| 10 x 3     | DI/DO/CLK/STB |  |  |  |  | x|
 TM1624 | 11 x 7 - 14 x 4 | x| x| n/a          | DIN/CLK/STB |  | x|  |  |  |
 TM1626A| 10 x 7 - 13 x 4 | x| x| 10 x 1       | DIO/CLK/STB |  |  | x|  |  |
 TM1626B| 11 x 7 - 14 x 4 | x| x| 10 x 3       | DIO/CLK/STB |  |  | x|  |  |
+TM1627 | 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB |  |  | x|  |  | KEYINT interrupt pin
 TM1628 | 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB | x| x|  |  |  |
-TM1628A| 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB |  |  | x|  |  | same as TM1628, but with internal pull-up/down resistors
+TM1628A| 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB |  |  | x|  |  | Same as TM1628, but with internal pull-up/down resistors
 TM1629 | 16 x 8          | x| x| 8 x 4      | DI/DO/CLK/STB |  |  |  |  | x|
 TM1629A| 16 x 8          | x| x| n/a          | DIO/CLK/STB |  |  | x|  |  |
 TM1629B| 14 x 8          | x| x| 8 x 2        | DIO/CLK/STB |  |  | x|  |  |
@@ -24,11 +25,12 @@ TM1637 | 8 x 6           |  | x| 8 x 2 single | DIO/CLK     | x| x|  |  |  |
 TM1638 | 10 x 8          | x| x| 8 x 3 multi  | DIO/CLK/STB | x| x|  |  |  | Anode/Inverted/QYF*
 TM1639 | 8 x 8           | x| x| 4 x 2        | DIO/CLK/STB |  |  | x|  |  |
 TM1640 | 8 x 16          | x| x| n/a          | DIN/CLK     | x| x|  |  |  | Anode*
-TM1640B| 8 x 16          | x| x| n/a          | DIN/CLK     |  |  | x|  |  | No datasheet found?
+TM1640B| 8 x 16          | x| x| n/a          | DIN/CLK     |  |  | x|  |  | Similar to TM1640, different limits
 TM1642 | 10 x 7 - 13 x 4 | x| x| 10 x 2       | DIO/CLK/STB |  |  | x|  |  | 
-TM1643 | 8 x 16          | x| x| n/a          | DIN/CLK     |  |  | x|  |  | 
+TM1643 | 8 x 16          | x| x| n/a          | DIN/CLK     |  |  |  |  | x| Uncommon wiring
+TM1646 | 8 x 18          | x| x| n/a          | DIN/CLK     |  |  |  |  | x| Uncommon wiring
 TM1648A| 10 x 7 - 13 x 4 | x| x| Touch        | I2C:SDA/SCK |  |  |  |  | x| 10Px4Nx3M CC I2C@0x50/touch/buzzer
-TM1649 | 15 x 8          | x| x| 8 x 1        | 5-wire-SPI  |  |  |  |  | x| No datasheet found
+TM1649 | 15 x 8          | x| x| 8 x 1 + Touch| DIO/CLK/STB |  |  | x|  | x| Keys:8x1 regular; 8x1 touch on separate output*
 TM1650 | 8 x 4           | x|  | 7 x 4 multi  | DIO/CLK     | x|  |  |  |  | 2-wire with ack
 TM1651 | 7 x 4           |  | x| 7 x 1        | DIO/CLK     |  |  |  |  | x| 2-wire with ack
 TM1652 | 7 x 6 - 8 x 5   | x| x| n/a          | DIN         | x|  |  |  |  | Single data line
@@ -36,8 +38,8 @@ TM1665 | 11 x 7 - 14 x 4 | x| x| 10 x 1       | DIO/CLK/STB |  |  | x|  |  | No 
 TM1667 | 10 x 7 - 13 x 4 | x| x| 10 x 2       | DIO/CLK/STB |  |  | x|  |  | 
 TM1668 | 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB | x| x|  |  |  |
 TM1680 | 24 x 16 - 32 x 8| x| x| n/a          | I2C:SDA/SCK |  |  |  | x|  | 24Px8Nx8M CC/CA, A0 must be wired low for 7-bit I2C address 0x73, see issue #2
-TM1681 | 24 x 16 - 32 x 8| x| x| n/a          | 4-wire-ser  |  |  |  |  | x| like TM1680, but 4-wire serial interface: DATA/WR/RD/CS
-TA6932 | 8 x 16          | x| x| n/a          | DIN/CLK/STB |  |  | x|  |  | similar to TM1640, but 3-wire interface
+TM1681 | 24 x 16 - 32 x 8| x| x| n/a          | 4-wire-ser  |  |  |  |  | x| Like TM1680, but 4-wire serial interface: DATA/WR/RD/CS
+TA6932 | 8 x 16          | x| x| n/a          | DIN/CLK/STB |  |  | x|  |  | Similar to TM1640, but 3-wire interface
 
 Display configuration:
 - CC - main configuration is Common Cathode, alternative configuration is not possible
@@ -48,8 +50,9 @@ Support levels:
 - S1 - Tested to work using base class
 - S2 - Tested to work using (derived) TM16xxIC class (slightly larger)
 - S3 - Untested, but has experimental support via TM16xxIC class
-- S4 - Not supported, under investigation
-- S5 - Not supported (yet)
+- S4 - Not supported yet, under investigation
+- S5 - Not (fully) supported (yet)
 
 Notes:
 - \* Alternative configurations TM1638QYF/TM1638Anode/InvertedTM1638, TM1618Anode and TM1640Anode are also supported.
+- \* Touch interface of TM1649 is not supported (yet); regular key interface could work (untested support via TM16xxIC class).
