@@ -8,6 +8,7 @@ TM1618 | 7 x 5 - 8 x 4   | x| x| 5 x 1 multi  | DIO/CLK/STB | x| x|  |  |  | Ano
 TM1620 | 8 x 6 - 10 x 4  | x|  | n/a          | DIN/CLK/STB | x|  |  |  |  |
 TM1620B| 7 x 6 - 9 x 4   | x| x| 6 x 1        | DIN/CLK/STB |  |  | x|  |  |
 TM1623 | 11 x 7 - 14 x 4 | x| x| 10 x 3     | DI/DO/CLK/STB |  |  |  |  | x|
+TM1623C| 11 x 7 - 14 x 4 | x| x| 10 x 3     | DI/DO/CLK/STB |  |  |  |  | x| Same as TM1623
 TM1624 | 11 x 7 - 14 x 4 | x| x| n/a          | DIN/CLK/STB |  | x|  |  |  |
 TM1626A| 10 x 7 - 13 x 4 | x| x| 10 x 1       | DIO/CLK/STB |  |  | x|  |  |
 TM1626B| 11 x 7 - 14 x 4 | x| x| 10 x 3       | DIO/CLK/STB |  |  | x|  |  |
