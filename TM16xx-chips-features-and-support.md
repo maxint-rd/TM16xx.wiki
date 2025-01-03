@@ -4,7 +4,7 @@ Type   |Segments x digits|CC|CA| Buttons      | Interface   |S1|S2|S3|S4|S5| Not
 ------ | --------------- |--|--| ------------ | ------------|--|--|--|--|--|-------------
 TM1616 | 7 x 4           | x|  | n/a          | DIN/CLK/STB | x| x|  |  |  | 
 TM1617 | 8 x 2 - 7 x 3   | x|  | 6 x 1        | DIN/CLK/STB?|  |  |  |  | x| No datasheet found
-TM1618 | 5 x 7 - 8 x 4   | x| x| 5 x 1 multi  | DIO/CLK/STB | x| x|  |  |  | Anode*
+TM1618 | 7 x 5 - 8 x 4   | x| x| 5 x 1 multi  | DIO/CLK/STB | x| x|  |  |  | Anode*
 TM1620 | 8 x 6 - 10 x 4  | x|  | n/a          | DIN/CLK/STB | x|  |  |  |  |
 TM1620B| 6 x 7 - 9 x 4   | x| x| 6 x 1        | DIN/CLK/STB |  |  | x|  |  |
 TM1623 | 11 x 7 - 14 x 4 | x| x| 10 x 3     | DI/DO/CLK/STB |  |  |  |  | x|
