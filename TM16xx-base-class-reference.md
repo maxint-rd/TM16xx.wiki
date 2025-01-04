@@ -38,6 +38,8 @@ TM1652 module2(9, 4);   // dataPin: 9, no clockPin, no strobePin, 4 digits
 
 #### **`begin(bool activateDisplay=true, byte intensity=7)`** 
 To initialize a module/chip `begin()` can be called in `setup()`. It typically calls calls setupDisplay() and clearDisplay() to as part of the initialization.
+ - `bool activateDisplay` - Initial state of the display; default true means display is on
+ - `byte intensity` - Initial brightness level of the display. Levels 0-7 where 7 is most bright
 
 Usage:
 ```C++
@@ -46,12 +48,16 @@ setup() {
 }
 ```
 
-Note: Calling `begin()` isn't mandatory. If it isn't called explicitly in `setup()`, it will be called implicitly at the first displaying of data.
+Notes:
+ - Calling `begin()` isn't mandatory. If it isn't called explicitly in `setup()`, it will be called implicitly at the first displaying of data.
+ - When the display is switched off, the chip/module will not be able to read buttons being pressed.
 
 
 #### **`setupDisplay(bool active, byte intensity)`** 
 Set the display (segments and LEDs) on or off and set the intensity/brightness (range 0-7).
 Use this function for instance to change the brightness after measuring the surrounding light with a light dependent resistor (LDR).
+ - `bool activateDisplay` - Initial state of the display; default true means display is on
+ - `byte intensity` - Initial brightness level of the display. Levels 0-7 where 7 is most bright
 
 Usage:
 ```C++
@@ -62,13 +68,14 @@ Note: when the display is switched off using `setupDisplay()`, the chip/module w
 
 #### **`setDisplayFlipped(bool flipped)`** 
 Sets flipped state of the display. When displaying numbers (or text) every digit will be rotated 180 degrees.
-Note that this only affects subsequent displaying of data, not what is currently being shown. If affects all functions that display text or numbers but not `setSegments()` and `setSegments16()`.
+ - `bool flipped` - true means subsequent data/text will be flipped.
 
 Usage:
 ```C++
   module.setDisplayFlipped(true);  // flip all subsequent displaying of numbers/text 188 degrees.
 ```
 
+Note:  setting the display to flipped only affects subsequent displaying of data, not what is currently being shown. If affects all functions that display text or numbers but not `setSegments()` and `setSegments16()`.
 
 #### **`clearDisplay()`** 
 Clear the display. All LEDs of the display will be switched of and no data is displayed.
@@ -80,8 +87,8 @@ Usage:
 
 #### **`setSegments(byte segments, byte position)`** 
 Set up to 8 segments of display digit, one digit at a time.
- - byte segments - Value representing the state of each segment. Order is bit 0 - 7 for segments A-G,DP (see below).
- - byte position - The position of the digit on the display. Order is left to right. 0 is the leftmost digit.
+ - `byte segments` - Value representing the state of each segment. Order is bit 0 - 7 for segments A-G,DP (see below).
+ - `byte position` - The position of the digit on the display. Order is left to right. 0 is the leftmost digit.
 
 Usage:
 ```C++
@@ -117,8 +124,8 @@ Common pinout 7-segments x 4 digits:
 #### **`setSegments16(uint16_t segments, byte position)`** 
 Set up to 16 segments of a display digit, one digit at a time.
 Some chips/modules can address more than 8 segments per position. Alpha-numeric displays can use this for more accurate character representation. 
- - uint16_t segments - Value representing the state of each segment. Order is bit 0 - 14 for segments A-G1,DP,G2-N.
- - byte position - The position of the digit on the display. Order is left to right. 0 is the leftmost digit.
+ - `uint16_t segments` - Value representing the state of each segment. Order is bit 0 - 14 for segments A-G1,DP,G2-N.
+ - `byte position` - The position of the digit on the display. Order is left to right. 0 is the leftmost digit.
 
 Usage:
 ```C++
@@ -164,10 +171,10 @@ For the easy to use and familiar `print()` method and other more advanced displa
 
 #### **`setDisplayDigit(byte digit, byte pos=0, bool dot=false, const byte numberFont[] = TM16XX_NUMBER_FONT)`**
 Set a single display at pos (starting at 0) to a digit (left to right). 
- - byte digit - the single digit number to be displayed
- - byte pos - the position of the display
- - bool dot - set decimal point/dot (DP) on or off
- - numberFont[] - font used to display the numbers. Defaults to hexadecimal font
+ - `byte digit` - the single digit number to be displayed
+ - `byte pos` - the position of the display
+ - `bool dot` - set decimal point/dot (DP) on or off
+ - `const byte numberFont[]` - font used to display the numbers. Defaults to hexadecimal font
 
 Usage:
 ```C++
@@ -176,16 +183,20 @@ Usage:
 
 #### **`setDisplayToDecNumber(int nNumber, byte bDots=0)`**
 Set the display to a decimal number.
- - int nNumber - the multi digit number to be displayed. Will be right aligned with preceding zeros
- - byte bDots - bitwise representation of the decimal point state between each digit
+ - `int nNumber` - the multi digit number to be displayed. Will be right aligned with leading zeros
+ - `byte bDots` - bitwise representation of the decimal point state between each digit
 
 Usage:
 ```C++
   module.setDisplayToDecNumber(1234, bit(2));  // show number 1234 with dot on position 2: 123.4
 ```
 
+Note: Use the [TM16xxDisplay](https://github.com/maxint-rd/TM16xx#tm16xxdisplay-class) class for more ways to display text and numbers, including the showing or hiding of leading zeros.
+
 #### **`clearDisplayDigit(byte pos, bool dot=false)`**
 Clear a single display at pos (starting at 0, left to right)
+ - `byte pos` - the position of the display
+ - `bool dot` - set decimal point/dot (DP) on or off
 
 Usage:
 ```C++
@@ -194,18 +205,20 @@ Usage:
 
 #### **`setDisplay(const byte values[], byte size=8)`**
 Set the segments of the display to specific values (left to right)
+ - `const byte values[]` - array of bytes containing segment states
+ - `byte size` - number of bytes in the array
 
 Usage:
 ```C++
-  module1.setDisplay((const byte[]) {0xFF, 0x3F, 0xFF}, 3);  // set the segments of positions 0, 1 and 2 to 8.0.8.
+  module1.setDisplay((const byte[]) {0xFF, 0x3F, 0xFF}, 3);  // set the segments of positions 0, 1 and 2 to show "8.0.8".
 ```
 
 #### **`setDisplayToString(const char* string, const word dots=0, const byte pos=0, const byte font[] = TM16XX_FONT_DEFAULT)`**
 Set the display to the string (defaults to built in font)
- - const char* string - the text to be displayed  
- - const word dots=0  - the state of the dots between each digit
- - const byte pos=0 - the starting position of the text
- - const byte font[] - the font to be used (defaults to 7-segment alphanumeric font)
+ - `const char* string` - the text to be displayed  
+ - `const word dots`  - the state of the dots between each digit; default 0 means no dots lit
+ - `const byte pos` - the starting position of the text; default 0 means start at leftmost position
+ - `const byte font[]` - the font to be used; defaults to 7-segment alphanumeric font
 
 Usage:
 ```C++
