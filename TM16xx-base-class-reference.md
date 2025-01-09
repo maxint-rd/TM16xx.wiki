@@ -1,7 +1,7 @@
 
 |Use|Function|
 |---------------|------------|
-Constructor | [`TM16..(byte dataPin, byte clockPin, byte strobePin, byte nDigitsUsed)`](#constructor-tm16byte-datapin-byte-clockpin-byte-strobepin-byte-ndigitsused)
+Constructor | [`TM16..(byte dataPin, byte clockPin, byte strobePin, byte nDigitsUsed=..)`](#constructor-tm16byte-datapin-byte-clockpin-byte-strobepin-byte-ndigitsused)
 Initialisation | [`begin(bool activateDisplay=true, byte intensity=7)`](#beginbool-activatedisplaytrue-byte-intensity7)
 Change brightness | [`setupDisplay(bool active, byte intensity)`](#setupdisplaybool-active-byte-intensity)
 Flip display | [`setDisplayFlipped(bool flipped)`](#setdisplayflippedbool-flipped)
@@ -22,8 +22,12 @@ Complete examples can be found [here](../examples/).
 
 ### **TM16xx base class functions**
 
-#### **Constructor: `TM16..(byte dataPin, byte clockPin, byte strobePin, byte nDigitsUsed)`** 
+#### **Constructor: `TM16..(byte dataPin, byte clockPin, byte strobePin, byte nDigitsUsed=..)`** 
 All chip-specific classes are derived from the TM16xx base class. Depending on the interface they have one or more parameters to specify the connecting pins. For a full overview of all TM16xx chips and interfaces go to [TM16xx chips features](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-chips-features-and-support)
+ - `byte dataPin` - pin used for data signal: DIN or DIO
+ - `byte clockPin` - pin used for clock signal: CLK
+ - `byte strobePin` - pin used for strobe signal: STB
+ - `byte nDigitsUsed` - number of digits used in the display. Default value depends on specific chip
 
 Usage:
 ```C++
@@ -31,10 +35,14 @@ Usage:
 #include <TM1637.h>
 #include <TM1652.h>
 
-TM1638 module1(8, 9, 7, 8);   // dataPin: 8, clockPin: 9, strobePin: 7, 8 digits
+TM1638 module1(8, 9, 7);   // dataPin: 8, clockPin: 9, strobePin: 7, using default of 8 digits for TM1638
 TM1637 module2(3, 4, 4);   // dataPin: 3, clockPin: 4, no strobePin, 4 digits
-TM1652 module2(9, 4);   // dataPin: 9, no clockPin, no strobePin, 4 digits
+TM1652 module3(9, 4);   // dataPin: 9, no clockPin, no strobePin, 4 digits
 ```
+
+Notes:
+ - Constructor parameters `activateDisplay` and `intensity` are deprecated and are not used anymore.
+ - In earlier releases the constructor called `setupDisplay()` and `clearDisplay()`. To solve issues on processors such as ESP32, RP2040 and CH32 these calls and their associated parameters wer moved to `begin()` (see below).
 
 #### **`begin(bool activateDisplay=true, byte intensity=7)`** 
 To initialize a module/chip `begin()` can be called in `setup()`. It typically calls calls setupDisplay() and clearDisplay() to as part of the initialization.
@@ -49,7 +57,7 @@ setup() {
 ```
 
 Notes:
- - Calling `begin()` isn't mandatory. If it isn't called explicitly in `setup()`, it will be called implicitly at the first displaying of data.
+ - Calling `begin()` isn't mandatory. If it isn't called explicitly in `setup()`, it will be called implicitly at the first display/clearing of data, using default brightness. To set specific brightness either call `begin()` or call `setupDisplay()` after `clearDisplay()`.
  - When the display is switched off, the chip/module will not be able to read buttons being pressed.
 
 
