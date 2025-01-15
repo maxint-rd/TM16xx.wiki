@@ -1,3 +1,3 @@
-- [Wiki](https://github.com/maxint-rd/TM16xx/wiki)
+- [Home](https://github.com/maxint-rd/TM16xx/wiki)
 - [TM16xx chips features and support](TM16xx-chips-features-and-support)
 - [TM16xx base class function reference](TM16xx-base-class-reference)
