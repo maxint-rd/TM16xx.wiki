@@ -42,7 +42,7 @@ TM1652 module3(9, 4);   // dataPin: 9, no clockPin, no strobePin, 4 digits
 
 Notes:
  - Constructor parameters `activateDisplay` and `intensity` are deprecated and are not used anymore.
- - In earlier releases the constructor called `setupDisplay()` and `clearDisplay()`. To solve issues on processors such as ESP32, RP2040 and CH32 these calls and their associated parameters wer moved to `begin()` (see below).
+ - In earlier releases the constructor called `setupDisplay()` and `clearDisplay()`. To solve issues on processors such as ESP32, RP2040 and CH32 these calls and their associated parameters were moved to `begin()` (see below).
 
 #### **`begin(bool activateDisplay=true, byte intensity=7)`** 
 To initialize a module/chip `begin()` can be called in `setup()`. It typically calls calls setupDisplay() and clearDisplay() to as part of the initialization.
