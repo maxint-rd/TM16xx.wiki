@@ -160,4 +160,4 @@ Examples:
  - `display.print("x="); display.print(123);` displays "x=123"
 
 You can pass flash-memory based strings to display.print() by wrapping them with [F()](https://docs.arduino.cc/language-reference/en/variables/utilities/PROGMEM). For example:
- - `display.print(F("Hello World"));`  displays "Hell" on a four digit display. Multiple displays can be combined to a form larger display.
+ - `display.print(F("Hello World"));`  displays "Hell" on a four digit display. Multiple displays can be [combined](#combined-display-constructor-tm16xxdisplaytm16xx-aptm16xx-byte-nnummodules-byte-nnumdigitstotal) to form a larger display.
