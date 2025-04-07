@@ -1,4 +1,4 @@
-The table below list all (known) TM16xx LED driver chips, their main features and their level of support (S1-S5) by the TM16xx library. 
+The large table below list all (known) TM16xx LED driver chips, their main features and their level of support (S1-S5) by the TM16xx library. The table is followed by a list of [TM16xx LCD driver chips](#tm16xx-lcd-driver-chips) and their level of support.
 
 Type   |Segments x digits|CC|CA| Buttons      | Interface   |S1|S2|S3|S4|S5| Notes
 ------ | --------------- |--|--| ------------ | ------------|--|--|--|--|--|-------------
@@ -50,10 +50,33 @@ Display configuration:
 Support levels:
 - S1 - Tested to work using base class
 - S2 - Tested to work using (derived) TM16xxIC class (slightly larger)
-- S3 - Untested, but has experimental support via TM16xxIC class
+- S3 - Untested, but has experimental support via (derived) TM16xxIC class
 - S4 - Not supported yet, under investigation
 - S5 - Not (fully) supported (yet)
 
 Notes:
 - \* Alternative configurations TM1638QYF/TM1638Anode/InvertedTM1638, TM1618Anode and TM1640Anode are also supported.
 - \* Touch interface of TM1649 is not supported (yet); regular key interface could work (untested support via TM16xxIC class).
+
+------------
+
+## TM16xx LCD driver chips ##
+
+Type     |Segments x Commons| Interface  |S1|S2|S3|S4|S5| Notes
+-------- |------------------|------------|--|--|--|--|--|-------------
+TM1621   | 32 SEG x 4 COM   | CS/RD/WR/DA|  | x|  |  |  | Buzzer/Read not supported
+TM1621B  | 32 SEG x 4 COM   | CS/RD/WR/DA|  |  | x|  |  | Buzzer/Read not supported, same as TM1621
+TM1621C  | 18 SEG x 4 COM   | CS/WR/DA   |  |  | x|  |  | SEG:0-5/13-19/26-30, has no buzzer
+TM1621D  | 14 SEG x 4 COM   | CS/WR/DA   |  | x|  |  |  | SEG:9-22, has no buzzer
+TM1622   | 32 SEG x 8 COM   | CS/RD/WR/DA|  |  | x|  |  | Buzzer/Read not supported
+TM1622Q44| 24 SEG x 8 COM   | CS/RD/WR/DA|  | x|  |  |  | QFP44 - Read not supported, has no buzzer
+TM1622Q52| 32 SEG x 8 COM   | CS/RD/WR/DA|  |  | x|  |  | QFP52 - Read not supported, has no buzzer
+TM1622B  | 32 SEG x 8 COM   | CS/RD/WR/DA|  |  | x|  |  | Buzzer/Read not supported, same as TM1622
+
+The TM1621/TM1622 classes implement various LCD segment layouts. Currently 4-COM/2-SEG layouts are supported.
+Module-specific classes are supplied for these modules:
+ -   TM1621_PDC6X1 - For the PDC-6X1 module with 6 x 7-segment digits, 3 dots plus battery indicator.
+ -   TM1622_DM8BA10 - For the DM8BA10 module with 10 x 16-segment alphanumeric digits and 9 dots in-between.
+
+### Compatible chips ###
+HT1621 and HT1622 by Holtec are assumed to be fully compatible with TM1621 and TM1622 by Titan Micro.
