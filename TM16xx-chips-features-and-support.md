@@ -1,6 +1,6 @@
 The large table below list all (known) TM16xx LED driver chips, their main features and their level of support (S1-S5) by the TM16xx library. The table is followed by a list of [TM16xx LCD driver chips](#tm16xx-lcd-driver-chips) and their level of support.
 
-Type   |Segments x digits|CC|CA| Buttons      | Interface   |S1|S2|S3|S4|S5| Notes
+Name   |Segments x digits|CC|CA| Buttons      | Interface   |S1|S2|S3|S4|S5| Notes
 ------ | --------------- |--|--| ------------ | ------------|--|--|--|--|--|-------------
 TM1616 | 7 x 4           | x|  | n/a          | DIN/CLK/STB | x| x|  |  |  | 
 TM1617 | 7 x 3 - 8 x 2   | x|  | 6 x 1        | DIO/CLK/STB |  |  | x|  | x| 7x3 mode not supported
@@ -62,7 +62,7 @@ Notes:
 
 ## TM16xx LCD driver chips ##
 
-Type     |Segments x Commons| Interface  |S1|S2|S3|S4|S5| Notes
+Name     |Segments x Commons| Interface  |S1|S2|S3|S4|S5| Notes
 -------- |------------------|------------|--|--|--|--|--|-------------
 TM1621   | 32 SEG x 4 COM   | CS/RD/WR/DA|  | x|  |  |  | Buzzer/Read not supported
 TM1621B  | 32 SEG x 4 COM   | CS/RD/WR/DA|  |  | x|  |  | Buzzer/Read not supported, same as TM1621
@@ -73,8 +73,10 @@ TM1622Q44| 24 SEG x 8 COM   | CS/RD/WR/DA|  | x|  |  |  | QFP44 - Read not suppo
 TM1622Q52| 32 SEG x 8 COM   | CS/RD/WR/DA|  |  | x|  |  | QFP52 - Read not supported, has no buzzer
 TM1622B  | 32 SEG x 8 COM   | CS/RD/WR/DA|  |  | x|  |  | Buzzer/Read not supported, same as TM1622
 
-The TM1621/TM1622 classes implement various LCD segment layouts. Currently 4-COM/2-SEG layouts are supported.
-Module-specific classes are supplied for these modules:
+The TM1621/TM1622 classes implement various LCD segment layouts. Currently 4-COM/2-SEG layouts are assumed for TM1621. 
+The TM1622 class assumes 8-COM/1-SEG by default, but implements 8-COM/2-SEG for the 16-segment TM1622_DM8BA10 derived class.
+
+In addition to the chip-specific classes named after the chip, the following module-specific classes are implemented:
  -   TM1621_PDC6X1 - For the PDC-6X1 module with 6 x 7-segment digits, 3 dots plus battery indicator.
  -   TM1622_DM8BA10 - For the DM8BA10 module with 10 x 16-segment alphanumeric digits and 9 dots in-between.
 
