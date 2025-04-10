@@ -199,7 +199,8 @@ Usage:
   module.setDisplayToDecNumber(1234, bit(2));  // show number 1234 with dot on position 2: 123.4
 ```
 
-Note: Use the [TM16xxDisplay](https://github.com/maxint-rd/TM16xx#tm16xxdisplay-class) class for more ways to display text and numbers, including the showing or hiding of leading zeros.
+Note:
+ - Use the [TM16xxDisplay](https://github.com/maxint-rd/TM16xx#tm16xxdisplay-class) class for more ways to display text and numbers, including the showing or hiding of leading zeros.
 
 #### **`clearDisplayDigit(byte pos, bool dot=false)`**
 Clear a single display at pos (starting at 0, left to right)
@@ -233,14 +234,14 @@ Usage:
   module.setDisplayToString("Tst", 0, 1);   // show "Tst" at position 1
 ```
 
-Note: the `dots` parameter is a binary representation of the decimal point state between each digit, but only sets the dot of each character that is displayed. If the string is shorter than the total number of digits, the remaining dots will not be set. Also note that  `pos` starts at the leftmost position, while `dots` uses bitwise ordering, i.e. rightmost bits 0 and 1 specify the two rightmost positions of the display. For example:
+The `dots` parameter is a binary representation of the decimal point state between each digit, but only sets the dot of displayed characters. If the string is shorter than the total number of digits, the remaining dots will not be shown. Also note that  `pos` starts at the leftmost position, while `dots` uses bitwise ordering, i.e. rightmost bits 0 and 1 specify the two rightmost positions of the display. For example:
 
 ```C++
-  module.setDisplayToString("Testing123", 0x07);   // shows "Testing123" at position 0, with the three rightmost dots on.
+  module.setDisplayToString("Testing123", 0x07);   // shows "Testing123" with dots at the three rightmost positions.
 ```
 
-
-Use the [TM16xxDisplay](https://github.com/maxint-rd/TM16xx#tm16xxdisplay-class) class for the easier to use familiar `print()` method.
+Note:
+ - Use the [TM16xxDisplay](https://github.com/maxint-rd/TM16xx#tm16xxdisplay-class) class for the familiar and easier to use `print()` method.
 
 ---
 
