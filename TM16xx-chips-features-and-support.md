@@ -73,12 +73,13 @@ TM1622Q44| 24 SEG x 8 COM   | CS/RD/WR/DA|  | x|  |  |  | QFP44 - Read not suppo
 TM1622Q52| 32 SEG x 8 COM   | CS/RD/WR/DA|  |  | x|  |  | QFP52 - Read not supported, has no buzzer
 TM1622B  | 32 SEG x 8 COM   | CS/RD/WR/DA|  |  | x|  |  | Buzzer/Read not supported, same as TM1622
 
-The TM1621/TM1622 classes implement various LCD segment layouts. Currently 4-COM/2-SEG layouts are assumed for TM1621. 
-The TM1622 class assumes 8-COM/1-SEG by default, but implements 8-COM/2-SEG for the 16-segment TM1622_DM8BA10 derived class.
+The TM1621/TM1622 classes implement various LCD segment layouts. Currently 4-COM/2-SEG layouts are implemented for TM1621 and TM1621D. 
 
-In addition to the chip-specific classes named after the chip, the following module-specific classes are implemented:
- -   TM1621_PDC6X1 - For the PDC-6X1 module with 6 x 7-segment digits, 3 dots plus battery indicator.
- -   TM1622_DM8BA10 - For the DM8BA10 module with 10 x 16-segment alphanumeric digits and 9 dots in-between.
+The TM1622 class assumes 8-COM/1-SEG by default. The derived `TM1622_DM8BA10` class implements a 8-COM/2-SEG layout to show alphanumeric characters; mapping the regular alphanumeric font to the module-specific 16-segment layout with separate dots.
+
+In addition to chip-specific classes named after the chip, the following module-specific classes are implemented:
+ -   `TM1621_PDC6X1` - For the PDC-6X1 module with 6 x 7-segment digits, 3 dots plus battery indicator.
+ -   `TM1622_DM8BA10` - For the DM8BA10 module with 10 x 16-segment alphanumeric digits and 9 dots in-between.
 
 ### Compatible chips ###
 HT1621 and HT1622 by Holtec are assumed to be fully compatible with TM1621 and TM1622 by Titan Micro.
