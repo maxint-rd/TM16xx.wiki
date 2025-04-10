@@ -224,7 +224,7 @@ Usage:
 #### **`setDisplayToString(const char* string, const word dots=0, const byte pos=0, const byte font[] = TM16XX_FONT_DEFAULT)`**
 Set the display to the string (defaults to built in font)
  - `const char* string` - the text to be displayed  
- - `const word dots`  - the state of the dots between each digit; default 0 means no dots lit
+ - `const word dots`  - bitwise representation of the decimal point state between each digit; default 0 means no dots lit
  - `const byte pos` - the starting position of the text; default 0 means start at leftmost position
  - `const byte font[]` - the font to be used; defaults to 7-segment alphanumeric font
 
@@ -232,6 +232,13 @@ Usage:
 ```C++
   module.setDisplayToString("Tst", 0, 1);   // show "Tst" at position 1
 ```
+
+Note: the `dots` parameter is a binary representation of the decimal point state between each digit, but only sets the dot of each character that is displayed. If the string is shorter than the total number of digits, the remaining dots will not be set. Also note that  `pos` starts at the leftmost position, while `dots` uses bitwise ordering, i.e. rightmost bits 0 and 1 specify the two rightmost positions of the display. For example:
+
+```C++
+  module.setDisplayToString("Testing123", 0x07);   // shows "Testing123" at position 0, with the three rightmost dots on.
+```
+
 
 Use the [TM16xxDisplay](https://github.com/maxint-rd/TM16xx#tm16xxdisplay-class) class for the easier to use familiar `print()` method.
 
