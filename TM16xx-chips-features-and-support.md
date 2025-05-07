@@ -58,6 +58,11 @@ Notes:
 - \* Alternative configurations TM1638QYF/TM1638Anode/InvertedTM1638, TM1618Anode and TM1640Anode are also supported.
 - \* Touch interface of TM1649 is not supported (yet); regular key interface could work (untested support via TM16xxIC class).
 
+### Compatible LED chips ###
+
+- The HBS640 by WINRISE is compatible with the TM1640.
+- Likely compatible chips by I-CORE: AIP1628, AIP1629, AIP1629A, AIP1629B, AIP1629C, AIP1668.
+
 ------------
 
 ## TM16xx LCD driver chips ##
@@ -81,5 +86,6 @@ In addition to chip-specific classes named after the chip, the following module-
  -   `TM1621_PDC6X1` - For the PDC-6X1 module with 6 x 7-segment digits, 3 dots plus battery indicator.
  -   `TM1622_DM8BA10` - For the DM8BA10 module with 10 x 16-segment alphanumeric digits and 9 dots in-between.
 
-### Compatible chips ###
-HT1621 and HT1622 by Holtec are assumed to be fully compatible with TM1621 and TM1622 by Titan Micro.
+### Compatible LCD chips ###
+- HT1621 and HT1622 by Holtec are assumed to be fully compatible with TM1621 and TM1622 by Titan Micro.
+- Possibly compatible LCD drivers by I-CORE:  AIP16C22, AIP16C23
