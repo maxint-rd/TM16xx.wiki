@@ -1,9 +1,9 @@
-The large table below list all (known) TM16xx LED driver chips, their main features and their level of support (S1-S5) by the TM16xx library. The table is followed by a list of [TM16xx LCD driver chips](#tm16xx-lcd-driver-chips) and their level of support.
+The large table below list all (known) TM16xx LED driver chips, their main features and their [level of support (S1-S5)](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-chips-features-and-support/_edit#support-levels) by the TM16xx library. The table is followed by a list of [TM16xx LCD driver chips](#tm16xx-lcd-driver-chips) and their level of support.
 
 Name   |Segments x digits|CC|CA| Buttons      | Interface   |S1|S2|S3|S4|S5| Notes
 ------ | --------------- |--|--| ------------ | ------------|--|--|--|--|--|-------------
 TM1616 | 7 x 4           | x|  | n/a          | DIN/CLK/STB | x| x|  |  |  | 
-TM1617 | 7 x 3 - 8 x 2   | x|  | 6 x 1        | DIO/CLK/STB |  | x|  |  | x| 7x3 mode not supported. 8x2 mode [tested](https://github.com/maxint-rd/TM16xx/issues/68#issuecomment-3600248359).
+TM1617 | 7 x 3 - 8 x 2   | x|  | 6 x 1        | DIO/CLK/STB |  | +|  |  | x| 7x3 mode not supported. 8x2 mode [tested](https://github.com/maxint-rd/TM16xx/issues/68#issuecomment-3600248359).
 TM1618 | 7 x 5 - 8 x 4   | x| x| 5 x 1 multi  | DIO/CLK/STB | x| x|  |  |  | Anode*
 TM1620 | 8 x 6 - 10 x 4  | x|  | n/a          | DIN/CLK/STB | x|  |  |  |  |
 TM1620B| 7 x 6 - 9 x 4   | x| x| 6 x 1        | DIN/CLK/STB |  |  | x|  |  |
@@ -47,7 +47,7 @@ Display configuration:
 - CA - main configuration is Common Anode, alternative configuration is not possible
 - CC+CA - main configuration is Common Cathode, alternative Common Anode is possible (support level S2/S3) 
 
-Support levels:
+#### Support levels ####
 - S1 - Tested to work using base class
 - S2 - Tested to work using (derived) TM16xxIC class (slightly larger)
 - S3 - Untested, but has experimental support via (derived) TM16xxIC class
