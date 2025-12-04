@@ -1,4 +1,4 @@
-The large table below list all (known) TM16xx LED driver chips, their main features and their [level of support (S1-S5)](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-chips-features-and-support/_edit#support-levels) by the TM16xx library. The table is followed by a list of [TM16xx LCD driver chips](#tm16xx-lcd-driver-chips) and their level of support.
+The large table below list all (known) TM16xx LED driver chips, their main features and their [level of support (S1-S5)](#support-levels) by the TM16xx library. The table is followed by a list of [TM16xx LCD driver chips](#tm16xx-lcd-driver-chips) and their level of support.
 
 Name   |Segments x digits|CC|CA| Buttons      | Interface   |S1|S2|S3|S4|S5| Notes
 ------ | --------------- |--|--| ------------ | ------------|--|--|--|--|--|-------------
