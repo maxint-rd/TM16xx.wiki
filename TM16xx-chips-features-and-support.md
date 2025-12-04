@@ -58,10 +58,11 @@ Notes:
 - \* Alternative configurations TM1638QYF/TM1638Anode/InvertedTM1638, TM1618Anode and TM1640Anode are also supported.
 - \* Touch interface of TM1649 is not supported (yet); regular key interface could work (untested support via TM16xxIC class).
 
-### Compatible LED chips ###
+### Compatible LED driver chips ###
 
 - The HBS640 by WINRISE is compatible with the TM1640.
 - Likely compatible chips by I-CORE: AIP1628, AIP1629, AIP1629A, AIP1629B, AIP1629C, AIP1668.
+- Likely compatible chip by ArtsChip: HT1628B (has pin 1 as OSC, where TM1628 have pin 1 NC). Note: do not confuse with Holtek HT1628 LCD driver.
 
 ------------
 
