@@ -62,7 +62,7 @@ Notes:
 
 - The HBS640 by WINRISE is compatible with the TM1640.
 - Likely compatible chips by I-CORE: AIP1628, AIP1629, AIP1629A, AIP1629B, AIP1629C, AIP1668.
-- Likely compatible chip by ArtsChip: HT1628B (has pin 1 as OSC, where TM1628 have pin 1 NC). Note: do not confuse with Holtek HT1628 LCD driver.
+- Likely compatible chip by ArtsChip: HT1628B (has pin 1 as OSC, where TM1628 has pin 1 NC). Note: do not confuse with Holtek HT1628 LCD driver.
 
 ------------
 
@@ -87,6 +87,6 @@ In addition to chip-specific classes named after the chip, the following module-
  -   `TM1621_PDC6X1` - For the PDC-6X1 module with 6 x 7-segment digits, 3 dots plus battery indicator.
  -   `TM1622_DM8BA10` - For the DM8BA10 module with 10 x 16-segment alphanumeric digits and 9 dots in-between.
 
-### Compatible LCD chips ###
+### Compatible LCD driver chips ###
 - HT1621 and HT1622 by Holtec are assumed to be fully compatible with TM1621 and TM1622 by Titan Micro.
 - Possibly compatible LCD drivers by I-CORE:  AIP16C22, AIP16C23
