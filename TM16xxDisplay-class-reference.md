@@ -59,8 +59,8 @@ Usage:
 
 TM1638 module1(8, 9, 7);   // dataPin: 8, clockPin: 9, strobePin: 7, using default of 8 digits for TM1638
 TM1637 module2(3, 4);   // dataPin: 3, clockPin: 4 (no strobePin on TM1637)
-TM16xx arr[]={&module1, &module2};
-TM16xxDisplay display(arr, 2, 12); // array with object pointers, 2 objects in the array, total of 12 digits
+TM16xx * arr[]={&module1, &module2};  // make array of object pointers
+TM16xxDisplay display(arr, 2, 12); // use the array that points to 2 modules, total of 12 digits
 ```
 
 #### **`setIntensity(byte intensity)`**
