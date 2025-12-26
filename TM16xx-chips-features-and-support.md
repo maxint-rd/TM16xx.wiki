@@ -33,13 +33,13 @@ TM1646 | 8 x 18          | x| x| n/a          | DIN/CLK     |  |  |  |  | x| Unc
 TM1648A| 10 x 7 - 13 x 4 | x| x| Touch        | I2C:SDA/SCK |  |  |  |  | x| 10Px4Nx3M CC I2C@0x50/touch/buzzer
 TM1649 | 15 x 8          | x| x| 8 x 1 + Touch| DIO/CLK/STB |  |  | x|  | x| Keys:8x1 regular; 8x1 touch on separate output*
 TM1650 | 8 x 4           | x|  | 7 x 4 multi  | DIO/CLK     | x|  |  |  |  | 2-wire with ack
-TM1651 | 7 x 4           |  | x| 7 x 1        | DIO/CLK     |  |  |  |  | x| 2-wire with ack
+TM1651 | 7 x 4           |  | x| 7 x 1        | DIO/CLK     |  |  | x|  |  | 2-wire with ack
 TM1652 | 7 x 6 - 8 x 5   | x| x| n/a          | DIN         | x|  |  |  |  | Single data line
 TM1665 | 11 x 7 - 14 x 4 | x| x| 10 x 1       | DIO/CLK/STB |  |  | x|  |  | No datasheet found
 TM1667 | 10 x 7 - 13 x 4 | x| x| 10 x 2       | DIO/CLK/STB |  |  | x|  |  | 
 TM1668 | 10 x 7 - 13 x 4 | x| x| 10 x 2 multi | DIO/CLK/STB | x| x|  |  |  |
-TM1680 | 24 x 16 - 32 x 8| x| x| n/a          | I2C:SDA/SCK |  |  |  | x|  | 24Px8Nx8M CC/CA, A0 must be wired low for 7-bit I2C address 0x73, see issue #2
-TM1681 | 24 x 16 - 32 x 8| x| x| n/a          | 4-wire-ser  |  |  |  |  | x| Like TM1680, but 4-wire serial interface: DATA/WR/RD/CS
+TM1680 | 24 x 16 - 32 x 8| x| x| n/a          | I2C:SDA/SCK | x|  |  |  |  | 24Px8Nx8M CC/CA; A0 must be wired low for 7-bit I2C address 0x73, see [issue #2](https://github.com/maxint-rd/TM16xx/issues/2#issuecomment-3692487228)
+TM1681 | 24 x 16 - 32 x 8| x| x| n/a          | 4-wire-ser  |  |  |  | x|  | Like TM1680, but 4-wire serial interface: DATA/WR/RD/CS
 TA6932 | 8 x 16          | x| x| n/a          | DIN/CLK/STB |  |  | x|  |  | Similar to TM1640, but 3-wire interface
 
 Display configuration:
