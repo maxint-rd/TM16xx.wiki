@@ -6,11 +6,11 @@ Set click timing | [`void setClickTicks(int ticks)`](#void-setclickticksint-tick
 Set long press timing | [`void setLongPressTicks(int ticks)`](#void-setlongpressticksint-ticks)
 Attach event callback | [`void attachEventHandler(callbackTM16xxButtonsEvent newFunction)`](#void-attacheventhandlercallbacktm16xxbuttonsevent-newfunction)
 Attach release callback | [`void attachRelease(callbackTM16xxButtons newFunction)`](#void-attachreleasecallbacktm16xxbuttons-newfunction)
-Attach click callback | [`attachClick(callbackTM16xxButtons newFunction)`](#void-attachclickcallbacktm16xxbuttons-newfunction)
-Attach double click callback | [`attachDoubleClick(callbackTM16xxButtons newFunction)`](#void-attachdoubleclickcallbacktm16xxbuttons-newfunction)
-Attach long press start callback | [`attachLongPressStart(callbackTM16xxButtons newFunction)`](#void-attachlongpressstartcallbacktm16xxbuttons-newfunction)
-Attach long press stop callback | [`attachLongPressStop(callbackTM16xxButtons newFunction)`](#void-attachlongpressstopcallbacktm16xxbuttons-newfunction)
-Attach long press callback | [`attachDuringLongPress(callbackTM16xxButtons newFunction)`](#void-attachduringlongpresscallbacktm16xxbuttons-newfunction)
+Attach click callback | [`void attachClick(callbackTM16xxButtons newFunction)`](#void-attachclickcallbacktm16xxbuttons-newfunction)
+Attach double click callback | [`void attachDoubleClick(callbackTM16xxButtons newFunction)`](#void-attachdoubleclickcallbacktm16xxbuttons-newfunction)
+Attach long press start callback | [`void attachLongPressStart(callbackTM16xxButtons newFunction)`](#void-attachlongpressstartcallbacktm16xxbuttons-newfunction)
+Attach long press stop callback | [`void attachLongPressStop(callbackTM16xxButtons newFunction)`](#void-attachlongpressstopcallbacktm16xxbuttons-newfunction)
+Attach long press callback | [`void attachDuringLongPress(callbackTM16xxButtons newFunction)`](#void-attachduringlongpresscallbacktm16xxbuttons-newfunction)
 Update button states | [`uint32_t tick(void)`](#uint32_t-tickvoid)
 Simulate button event| [`void tick(byte nButton, bool level)`](#void-tickbyte-nbutton-bool-level)
 Check if button is pressed | [`bool isPressed(byte nButton)`](#bool-ispressedbyte-nbutton)
@@ -18,14 +18,15 @@ Check if button is long pressed | [`bool isLongPressed(byte nButton)`](#bool-isl
 Check how long button is pressed | [`int getPressedTicks(byte nButton)`](#int-getpressedticksbyte-nbutton)
 Reset state of all buttons | [`void reset(void)`](#void-resetvoid)
 
-Complete examples can be found [here](https://github.com/maxint-rd/TM16xx/tree/master/examples):
+A complete example can be found [here](https://github.com/maxint-rd/TM16xx/tree/master/examples):
  - [TM16xxButtons_clicks](https://github.com/maxint-rd/TM16xx/tree/master/examples/TM16xxButtons_clicks)
 
+------------------------
+
 ### **TM16xxButtons class functions**
-The TM16xxButtons class supports the key-scanning features found in many TM16xx chips. 
-It extends the [`getButtons()`](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-base-class-reference#uint32_t-getbuttons) function of the base class and provides these features:
+The TM16xxButtons class supports the key-scanning features found in many TM16xx chips. The implementation is similar to the [OneButton library](https://github.com/mathertel/OneButton) by Matthias Hertel. It extends the [`getButtons()`](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-base-class-reference#uint32_t-getbuttons) function of the base class and provides these features:
  - setting callback functions
- - multi-state keys (similar to OneButton): Press, LongPress, Click, Doubleclick
+ - multi-state keys: Press, LongPress, Click, Doubleclick
  - tracking button state of combined key presses
 
 These are some TM16xx chips that support key-scanning:
@@ -37,6 +38,8 @@ TM1637  | 8 x 2 single
 TM1638  |  8 x 3 multi
 TM1650  | 7 x 4 single
 TM1668  | 10 x 2 multi
+
+A full overview of all the TM16xx chips and their support for key scanning can be found [here](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-chips-features-and-support).
 
 ------------------------
 
@@ -149,21 +152,25 @@ Note: to properly handle buttons in a timely fashion, the `loop()` needs to be a
 Simulate button event. Advance the finite state machine (FSM) using the given level.
  - `byte nButton` - the number of the button simulate.
  - `bool level` - the new level (true means pressed, false means released).
+
 This function is not used for normal button event processing, but it can be called to simulate button presses based on other input, such as the changing values of a motion detector or another sensor. Using this function no digital input pin is checked because the current level is given by the parameter.
 
 #### **`bool isPressed(byte nButton)`**
 Get the current pressed state for a specific button. 
  - `byte nButton` - the number of the button to check.
+
 Returns false when not pressed or true when still pressed.
 
 #### **`bool isLongPressed(byte nButton)`**
 Get the current long pressed state for a specific button.
  - `byte nButton` - the number of the button to check.
+
 Returns false when not pressed or true when still pressed.
 
 #### **`int getPressedTicks(byte nButton)`**
 Get the time a specific button is currently being pressed.
  - `byte nButton` - the number of the button to check.
+
 Returns 0 when not pressed or the time in milliseconds when still pressed.
 
 #### **`void reset(void)`**
