@@ -2,7 +2,7 @@
 |Use|Function|
 |---------------|------------|
 Constructor | [`TM16xxButtons(TM16xx *pTM16xx, byte nMaxButtons=TM16XX_BUTTONS_MAXBUTTONSLOTS)`](#constructor-tm16xxbuttonstm16xx-ptm16xx-byte-nmaxbuttonstm16xx_buttons_maxbuttonslots)
-Set click timing | [`void setClickTicks(int ticks)`](void-setclickticksint-ticks)
+Set click timing | [`void setClickTicks(int ticks)`](#void-setclickticksint-ticks)
 Set long press timing | [`void setLongPressTicks(int ticks)`](#void-setlongpressticksint-ticks)
 Attach event callback | [`void attachEventHandler(callbackTM16xxButtonsEvent newFunction)`](#void-attacheventhandlercallbacktm16xxbuttonsevent-newfunction)
 Attach release callback | [`void attachRelease(callbackTM16xxButtons newFunction)`](#void-attachreleasecallbacktm16xxbuttons-newfunction)
@@ -90,12 +90,12 @@ Set the number of milliseconds after which a long press is assumed.
 
 #### **`void attachEventHandler(callbackTM16xxButtonsEvent newFunction)`**
 Attach a single event handling callback function that will be called when a button event (such as a button press) occurred.
+
 Note: To use this way of handling events `TM16XX_OPT_BUTTONS_EVENT` needs to be set to 1 in TM16xxButtons.h.
-By default the library implements using separate callback functions (see below).
+By default the library uses calling separate callback functions (see [here](#void-attachreleasecallbacktm16xxbuttons-newfunction)).
 
 Callback function definition:
-`void fnCallback(byte btEvent, byte nButton)`
-byte btEvent
+```void fnCallback(byte btEvent, byte nButton)```
  - `byte btEvent` - the number of the the event that occurred. See list below.
  - `byte nButton` - the number of the button for which the event occurred. First button has number 0.
 
@@ -113,10 +113,10 @@ When used the following events can occur:
 #### **`void attachLongPressStart(callbackTM16xxButtons newFunction)`**
 #### **`void attachLongPressStop(callbackTM16xxButtons newFunction)`**
 #### **`void attachDuringLongPress(callbackTM16xxButtons newFunction)`**
-Attach functions that will be called when button was pressed in the specified way. 
+Attach a function that will be called when a specific button event occurred. 
 
 Callback function definition:
-`void fnCallback(byte nButton)`
+```void fnCallback(byte nButton)```
  - `byte nButton` - the number of the button for which the event occurred. First button has number 0.
 
 Example callback function.
