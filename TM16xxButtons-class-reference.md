@@ -11,15 +11,15 @@ Attach double click callback | [`attachDoubleClick(callbackTM16xxButtons newFunc
 Attach long press start callback | [`attachLongPressStart(callbackTM16xxButtons newFunction)`](#void-attachlongpressstartcallbacktm16xxbuttons-newfunction)
 Attach long press stop callback | [`attachLongPressStop(callbackTM16xxButtons newFunction)`](#void-attachlongpressstopcallbacktm16xxbuttons-newfunction)
 Attach long press callback | [`attachDuringLongPress(callbackTM16xxButtons newFunction)`](#void-attachduringlongpresscallbacktm16xxbuttons-newfunction)
-Update button states | [`uint32_t tick(void)`](#void-tickbyte-nbutton-bool-level)
+Update button states | [`uint32_t tick(void)`](#uint32_t-tickvoid)
+Simulate button event| [`void tick(byte nButton, bool level)`](#void-tickbyte-nbutton-bool-level)
 Check if button is pressed | [`bool isPressed(byte nButton)`](#bool-ispressedbyte-nbutton)
 Check if button is long pressed | [`bool isLongPressed(byte nButton)`](#bool-islongpressedbyte-nbutton)
 Check how long button is pressed | [`int getPressedTicks(byte nButton)`](#int-getpressedticksbyte-nbutton)
 Reset state of all buttons | [`void reset(void)`]()
 
-Complete examples can be found [here](../examples/):
- - [TM16xxDisplay print](https://github.com/maxint-rd/TM16xx/tree/master/examples/TM16xxDisplay_Print)
- - [TM16xxDisplay scrolled print](https://github.com/maxint-rd/TM16xx/tree/master/examples/TM16xxDisplay_ScrolledPrint)
+Complete examples can be found [here](https://github.com/maxint-rd/TM16xx/tree/master/examples):
+ - [TM16xxButtons_clicks](https://github.com/maxint-rd/TM16xx/tree/master/examples/TM16xxButtons_clicks)
 
 ### **TM16xxButtons class functions**
 The TM16xxButtons class supports the key-scanning features of TM16xx chips. 
@@ -38,6 +38,8 @@ TM1638  |  8 x 3 multi
 TM1650  | 7 x 4 single
 TM1668  | 10 x 2 multi
 
+------------------------
+
 #### **Constructor: `TM16xxButtons(TM16xx *pTM16xx, byte nMaxButtons=TM16XX_BUTTONS_MAXBUTTONSLOTS)`** 
 Using a pointer to a [TM16xx object](./TM16xx-base-class-reference), the TM16xxButtons object can be created.
  - `TM16xx *pTM16xx` - pointer to a chip specific TM16xx object
@@ -45,16 +47,16 @@ Using a pointer to a [TM16xx object](./TM16xx-base-class-reference), the TM16xxB
 
 After creating the TM16xxButtons object, it gives access to additional functions to process buttons being pressed.
 
-Usage:
+Example:
 ```C++
 #include <TM1638.h>
 #include <TM16xxButtons.h>
 
 TM1638 module(8, 9, 7);   // DIO=8, CLK=9, STB=7
-TM16xxButtons buttons(&module);    // TM16xx object
+TM16xxButtons buttons(&module);    // specify TM16xx module object
 
 void fnClick(byte nButton)
-{ // Handle the click event
+{ // Handle the click event by printing the number of the button that was clicked.
   // byte nButton is the button-number (first button is number 0)
   Serial.print(F("Button "));
   Serial.print(nButton);
@@ -63,7 +65,8 @@ void fnClick(byte nButton)
 
 void setup()
 {
-    buttons.attachClick(fnClick); // attach a handling function to the click event
+  buttons.attachClick(fnClick); // attach a handling function to the click event
+  // do your other things
 }
 
 void loop()
@@ -128,11 +131,15 @@ Example callback function.
 #### **`uint32_t tick(void)`**
 Check input of the configured pin and then advance the finite state machine (FSM).
 Updates the state of each button and calls callback functions as needed.
+The return value is a 32-bit value, containing the pressed state of each button. It is the value that was returned by [`getButtons()`](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-base-class-reference#uint32_t-getbuttons).
+
+Note: to properly handle buttons in a timely fashion, the `loop()` needs to be as tight as possible. Preferably it should _not_ contain calls to the `delay()` function. Instead of using `delay()` to time things, it is better to use `millis()` to track how much time has passed and act accordingly.
 
 #### **`void tick(byte nButton, bool level)`**
-Advance the finite state machine (FSM) using the given level.
-Call this function every time the input level has changed.
-Using this function no digital input pin is checked because the current level is given by the parameter.
+Simulate button event. Advance the finite state machine (FSM) using the given level.
+ - `byte nButton` - the number of the button simulate.
+ - `bool level` - the new level (true is high, false is low).
+This function is not used for normal button event processing, but it can be called to simulate button presses based on other input, such as the changing values of a motion detector or another sensor. Using this function no digital input pin is checked because the current level is given by the parameter.
 
 #### **`bool isPressed(byte nButton)`**
 Get the current pressed state for a specific button. 
