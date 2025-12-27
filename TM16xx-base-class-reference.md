@@ -15,7 +15,7 @@ Set multiple digits | [`setDisplay(const byte values[], byte size=8)`](#setdispl
 Show a string | [`setDisplayToString(const char* string, const word dots=0, const byte pos=0, const byte font[] = TM16XX_FONT_DEFAULT)`](#setdisplaytostringconst-char-string-const-word-dots0-const-byte-pos0-const-byte-font--tm16xx_font_default)
 Get button state | [`uint32_t getButtons()`](#uint32_t-getbuttons)
 
-Complete examples can be found [here](../examples/).
+Complete examples can be found [here](https://github.com/maxint-rd/TM16xx/tree/master/examples).
 
 ---
 
