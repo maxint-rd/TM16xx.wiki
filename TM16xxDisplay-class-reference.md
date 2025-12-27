@@ -16,7 +16,7 @@ Display binary number | [`setDisplayToBinNumber(byte number, byte dots, const by
 Set print cursor | [`setCursor(int8_t nPos)`](#setcursorint8_t-npos)
 Print data| [`print()`](#print) [`println()`](#println)
 
-Complete examples can be found [here](../examples/):
+Complete examples can be found [here](https://github.com/maxint-rd/TM16xx/tree/master/examples):
  - [TM16xxDisplay print](https://github.com/maxint-rd/TM16xx/tree/master/examples/TM16xxDisplay_Print)
  - [TM16xxDisplay scrolled print](https://github.com/maxint-rd/TM16xx/tree/master/examples/TM16xxDisplay_ScrolledPrint)
 
