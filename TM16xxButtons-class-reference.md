@@ -16,14 +16,14 @@ Simulate button event| [`void tick(byte nButton, bool level)`](#void-tickbyte-nb
 Check if button is pressed | [`bool isPressed(byte nButton)`](#bool-ispressedbyte-nbutton)
 Check if button is long pressed | [`bool isLongPressed(byte nButton)`](#bool-islongpressedbyte-nbutton)
 Check how long button is pressed | [`int getPressedTicks(byte nButton)`](#int-getpressedticksbyte-nbutton)
-Reset state of all buttons | [`void reset(void)`]()
+Reset state of all buttons | [`void reset(void)`](#void-resetvoid)
 
 Complete examples can be found [here](https://github.com/maxint-rd/TM16xx/tree/master/examples):
  - [TM16xxButtons_clicks](https://github.com/maxint-rd/TM16xx/tree/master/examples/TM16xxButtons_clicks)
 
 ### **TM16xxButtons class functions**
-The TM16xxButtons class supports the key-scanning features of TM16xx chips. 
-It extends the getButtons() function of the base class and provides these features:
+The TM16xxButtons class supports the key-scanning features found in many TM16xx chips. 
+It extends the [`getButtons()`](https://github.com/maxint-rd/TM16xx/wiki/TM16xx-base-class-reference#uint32_t-getbuttons) function of the base class and provides these features:
  - setting callback functions
  - multi-state keys (similar to OneButton): Press, LongPress, Click, Doubleclick
  - tracking button state of combined key presses
@@ -119,12 +119,22 @@ Callback function definition:
 ```void fnCallback(byte nButton)```
  - `byte nButton` - the number of the button for which the event occurred. First button has number 0.
 
-Example callback function.
-```void fnClick(byte nButton)
+Example callback function:
+```
+void fnClick(byte nButton)
 { // Handle the click event
   Serial.print(F("Button "));
   Serial.print(nButton);
   Serial.println(F(" click."));
+}
+```
+
+Usually the callback function is registered in the `setup()` function using its attach method: 
+```
+void setup()
+{
+  buttons.attachClick(fnClick); // attach a handling function to the click event
+  // do your other things
 }
 ```
 
@@ -138,7 +148,7 @@ Note: to properly handle buttons in a timely fashion, the `loop()` needs to be a
 #### **`void tick(byte nButton, bool level)`**
 Simulate button event. Advance the finite state machine (FSM) using the given level.
  - `byte nButton` - the number of the button simulate.
- - `bool level` - the new level (true is high, false is low).
+ - `bool level` - the new level (true means pressed, false means released).
 This function is not used for normal button event processing, but it can be called to simulate button presses based on other input, such as the changing values of a motion detector or another sensor. Using this function no digital input pin is checked because the current level is given by the parameter.
 
 #### **`bool isPressed(byte nButton)`**
@@ -157,4 +167,4 @@ Get the time a specific button is currently being pressed.
 Returns 0 when not pressed or the time in milliseconds when still pressed.
 
 #### **`void reset(void)`**
-
+Reset the state of all buttons to their initial value.
