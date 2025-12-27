@@ -1,0 +1,153 @@
+
+|Use|Function|
+|---------------|------------|
+Constructor | [`TM16xxButtons(TM16xx *pTM16xx, byte nMaxButtons=TM16XX_BUTTONS_MAXBUTTONSLOTS)`](#constructor-tm16xxbuttonstm16xx-ptm16xx-byte-nmaxbuttonstm16xx_buttons_maxbuttonslots)
+Set click timing | [`void setClickTicks(int ticks)`](void-setclickticksint-ticks)
+Set long press timing | [`void setLongPressTicks(int ticks)`](#void-setlongpressticksint-ticks)
+Attach event callback | [`void attachEventHandler(callbackTM16xxButtonsEvent newFunction)`](#void-attacheventhandlercallbacktm16xxbuttonsevent-newfunction)
+Attach release callback | [`void attachRelease(callbackTM16xxButtons newFunction)`](#void-attachreleasecallbacktm16xxbuttons-newfunction)
+Attach click callback | [`attachClick(callbackTM16xxButtons newFunction)`](#void-attachclickcallbacktm16xxbuttons-newfunction)
+Attach double click callback | [`attachDoubleClick(callbackTM16xxButtons newFunction)`](#void-attachdoubleclickcallbacktm16xxbuttons-newfunction)
+Attach long press start callback | [`attachLongPressStart(callbackTM16xxButtons newFunction)`](#void-attachlongpressstartcallbacktm16xxbuttons-newfunction)
+Attach long press stop callback | [`attachLongPressStop(callbackTM16xxButtons newFunction)`](#void-attachlongpressstopcallbacktm16xxbuttons-newfunction)
+Attach long press callback | [`attachDuringLongPress(callbackTM16xxButtons newFunction)`](#void-attachduringlongpresscallbacktm16xxbuttons-newfunction)
+Update button states | [`uint32_t tick(void)`](#void-tickbyte-nbutton-bool-level)
+Check if button is pressed | [`bool isPressed(byte nButton)`](#bool-ispressedbyte-nbutton)
+Check if button is long pressed | [`bool isLongPressed(byte nButton)`](#bool-islongpressedbyte-nbutton)
+Check how long button is pressed | [`int getPressedTicks(byte nButton)`](#int-getpressedticksbyte-nbutton)
+Reset state of all buttons | [`void reset(void)`]()
+
+Complete examples can be found [here](../examples/):
+ - [TM16xxDisplay print](https://github.com/maxint-rd/TM16xx/tree/master/examples/TM16xxDisplay_Print)
+ - [TM16xxDisplay scrolled print](https://github.com/maxint-rd/TM16xx/tree/master/examples/TM16xxDisplay_ScrolledPrint)
+
+### **TM16xxButtons class functions**
+The TM16xxButtons class supports the key-scanning features of TM16xx chips. 
+It extends the getButtons() function of the base class and provides these features:
+ - setting callback functions
+ - multi-state keys (similar to OneButton): Press, LongPress, Click, Doubleclick
+ - tracking button state of combined key presses
+
+These are some TM16xx chips that support key-scanning:
+chip | buttons
+|---------------|------------|
+TM1628  | 10 x 2 multi
+TM1630  | 7 x 1 multi
+TM1637  | 8 x 2 single
+TM1638  |  8 x 3 multi
+TM1650  | 7 x 4 single
+TM1668  | 10 x 2 multi
+
+#### **Constructor: `TM16xxButtons(TM16xx *pTM16xx, byte nMaxButtons=TM16XX_BUTTONS_MAXBUTTONSLOTS)`** 
+Using a pointer to a [TM16xx object](./TM16xx-base-class-reference), the TM16xxButtons object can be created.
+ - `TM16xx *pTM16xx` - pointer to a chip specific TM16xx object
+ - `byte nMaxButtons` - number of slots to reserve for storing button events. Normally not specified.
+
+After creating the TM16xxButtons object, it gives access to additional functions to process buttons being pressed.
+
+Usage:
+```C++
+#include <TM1638.h>
+#include <TM16xxButtons.h>
+
+TM1638 module(8, 9, 7);   // DIO=8, CLK=9, STB=7
+TM16xxButtons buttons(&module);    // TM16xx object
+
+void fnClick(byte nButton)
+{ // Handle the click event
+  // byte nButton is the button-number (first button is number 0)
+  Serial.print(F("Button "));
+  Serial.print(nButton);
+  Serial.println(F(" click."));
+}
+
+void setup()
+{
+    buttons.attachClick(fnClick); // attach a handling function to the click event
+}
+
+void loop()
+{
+  buttons.tick(); // check for button events
+  // do your other things
+}
+```
+
+Notes: 
+- The value TM16XX_BUTTONS_MAXBUTTONSLOTS is used to reserve memory for storing button state information. It determines how many buttons can be tracked simultaneously. It is defined as 2 for small processors and 4 for larger processors.
+- To use dynamic memory allocation TM16XX_OPT_BUTTONS_MALLOC can be set to 1 in TM16xxButtons.h.
+
+#### **`void setClickTicks(int ticks)`**
+Set the number of milliseconds after which a single click is assumed.
+ - `int ticks` - the number of milliseconds. Default value is 500 ms.
+
+#### **`void setLongPressTicks(int ticks)`**
+Set the number of milliseconds after which a long press is assumed.
+ - `int ticks` - the number of milliseconds. Default value is 1000 ms.
+
+#### **`void attachEventHandler(callbackTM16xxButtonsEvent newFunction)`**
+Attach a single event handling callback function that will be called when a button event (such as a button press) occurred.
+Note: To use this way of handling events `TM16XX_OPT_BUTTONS_EVENT` needs to be set to 1 in TM16xxButtons.h.
+By default the library implements using separate callback functions (see below).
+
+Callback function definition:
+`void fnCallback(byte btEvent, byte nButton)`
+byte btEvent
+ - `byte btEvent` - the number of the the event that occurred. See list below.
+ - `byte nButton` - the number of the button for which the event occurred. First button has number 0.
+
+When used the following events can occur:
+ - `TM16XX_BUTTONS_EVENT_RELEASE` - button is released
+ - `TM16XX_BUTTONS_EVENT_CLICK` - button is clicked
+ - `TM16XX_BUTTONS_EVENT_DOUBLECLICK` - button is double-clicked
+ - `TM16XX_BUTTONS_EVENT_LONGPRESSSTART` - button is long pressed
+ - `TM16XX_BUTTONS_EVENT_LONGPRESSSTOP` - long pressed button is released
+ - `TM16XX_BUTTONS_EVENT_LONGPRESSBUSY` - button is still long pressed
+
+#### **`void attachRelease(callbackTM16xxButtons newFunction)`**
+#### **`void attachClick(callbackTM16xxButtons newFunction)`**
+#### **`void attachDoubleClick(callbackTM16xxButtons newFunction)`**
+#### **`void attachLongPressStart(callbackTM16xxButtons newFunction)`**
+#### **`void attachLongPressStop(callbackTM16xxButtons newFunction)`**
+#### **`void attachDuringLongPress(callbackTM16xxButtons newFunction)`**
+Attach functions that will be called when button was pressed in the specified way. 
+
+Callback function definition:
+`void fnCallback(byte nButton)`
+ - `byte nButton` - the number of the button for which the event occurred. First button has number 0.
+
+Example callback function.
+```void fnClick(byte nButton)
+{ // Handle the click event
+  Serial.print(F("Button "));
+  Serial.print(nButton);
+  Serial.println(F(" click."));
+}
+```
+
+#### **`uint32_t tick(void)`**
+Check input of the configured pin and then advance the finite state machine (FSM).
+Updates the state of each button and calls callback functions as needed.
+
+#### **`void tick(byte nButton, bool level)`**
+Advance the finite state machine (FSM) using the given level.
+Call this function every time the input level has changed.
+Using this function no digital input pin is checked because the current level is given by the parameter.
+
+#### **`bool isPressed(byte nButton)`**
+Get the current pressed state for a specific button. 
+ - `byte nButton` - the number of the button to check.
+Returns false when not pressed or true when still pressed.
+
+#### **`bool isLongPressed(byte nButton)`**
+Get the current long pressed state for a specific button.
+ - `byte nButton` - the number of the button to check.
+Returns false when not pressed or true when still pressed.
+
+#### **`int getPressedTicks(byte nButton)`**
+Get the time a specific button is currently being pressed.
+ - `byte nButton` - the number of the button to check.
+Returns 0 when not pressed or the time in milliseconds when still pressed.
+
+#### **`void reset(void)`**
+
