@@ -2,3 +2,4 @@
 - [TM16xx chips features and support](TM16xx-chips-features-and-support)
 - [TM16xx base class function reference](TM16xx-base-class-reference)
 - [TM16xxDisplay class function reference](TM16xxDisplay-class-reference)
+- [TM16xxButtons class function reference](TM16xxButtons-class-reference)
